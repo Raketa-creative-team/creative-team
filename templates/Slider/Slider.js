@@ -1,4 +1,4 @@
-// https://studio-ui.teads.tv/studio/6753877077236308/editor/code/js
+// https://studio-ui.teads.tv/studio/6753877077408652/editor/code/js
 
 const sliderConfig = {
 	sliderType: 'onSwipe', // onScroll, onSwipe
@@ -71,6 +71,7 @@ function initSlider(config) {
 	});
 
 	frontElement.htmlElement.style.opacity = 0.9999; //render issue fix
+
 	slider.animate();
 	// slider.onUpdate = percent => console.log(percent) // example
 
@@ -273,10 +274,16 @@ function sleep(millisec) {
 }
 
 function getStyle(slideTo) {
+	const common = {
+		position: 'absolute',
+		width: creative.canvases[0].config.width + 'px', 
+		height: creative.canvases[0].config.height + 'px'
+	}
+
 	const styles = new Map([
-		['top',{ bottom: 0, top: 'auto' }],
-		['bottom', { top: 0, bottom: 'auto' }],
-		['right', { right: 0, left: 'auto' }],
+		['top',{  top: '0px', ...common }],
+		['bottom', { top: 'auto', bottom: '0px', ...common }],
+		['right', { right: 0, left: 'auto', ...common }],
 		['left', {}]
 	])
 
